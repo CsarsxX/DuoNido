@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">DuoNido</string>
+    <string name="widget_name">Foto en Pareja</string>
+    <string name="widget_description">Muestra en tiempo real las fotos que tu pareja envía a tu pantalla de inicio.</string>
+</resources>

@@ -1,0 +1,6 @@
+{
+  "name": "DuoNido",
+  "description": "App privada para parejas con estética low-poly y pixel art: tareas, calendario, chat cifrado de extremo a extremo, widget de fotos, mascota compartida, estados de ánimo, álbum de recuerdos y cuenta regresiva.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

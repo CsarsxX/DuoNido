@@ -1,0 +1,176 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user profile and current couple room linkage.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner." },
+        "displayName": { "type": "string", "description": "User display name shown to partner." },
+        "avatarEmoji": { "type": "string", "description": "Pixel/emoji avatar badge." },
+        "coupleId": { "type": "string", "description": "Joined couple room ID or empty string." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": ["userId", "displayName", "avatarEmoji", "coupleId", "createdAt", "updatedAt"]
+    },
+    "InviteCode": {
+      "title": "InviteCode",
+      "description": "Maps a 6-character couple invite code to a couple room ID.",
+      "type": "object",
+      "properties": {
+        "coupleId": { "type": "string", "description": "Target couple document ID." },
+        "creatorUid": { "type": "string", "description": "UID of the user who generated the invite code." },
+        "memberCount": { "type": "integer", "description": "Current number of members (1 or 2)." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation." }
+      },
+      "required": ["coupleId", "creatorUid", "memberCount", "createdAt"]
+    },
+    "CoupleRoom": {
+      "title": "CoupleRoom",
+      "description": "Shared 2-person couple room holding partner moods, E2EE public keys, shared pet, and widget photo.",
+      "type": "object",
+      "properties": {
+        "creatorUid": { "type": "string" },
+        "inviteCode": { "type": "string" },
+        "memberUids": { "type": "array", "description": "Up to 2 authenticated member UIDs." },
+        "memberNames": { "type": "object", "description": "Map of UID -> display name." },
+        "memberMoods": { "type": "object", "description": "Map of UID -> mood enum name." },
+        "memberMoodNotes": { "type": "object", "description": "Map of UID -> short mood note." },
+        "memberPublicKeys": { "type": "object", "description": "Map of UID -> Base64 ECDH P-256 public key." },
+        "lastHugFromUid": { "type": "string" },
+        "lastHugFromName": { "type": "string" },
+        "lastHugNonce": { "type": "integer" },
+        "petName": { "type": "string" },
+        "petType": { "type": "string", "enum": ["FOX", "CAT", "AXOLOTL", "DRAGON"] },
+        "petHunger": { "type": "integer" },
+        "petHappiness": { "type": "integer" },
+        "petEnergy": { "type": "integer" },
+        "petXp": { "type": "integer" },
+        "petLevel": { "type": "integer" },
+        "lastPetActionBy": { "type": "string" },
+        "lastPetActionText": { "type": "string" },
+        "widgetPhotoBase64": { "type": "string" },
+        "widgetCaption": { "type": "string" },
+        "widgetUpdatedByUid": { "type": "string" },
+        "widgetUpdatedByName": { "type": "string" },
+        "widgetUpdatedNonce": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "creatorUid", "inviteCode", "memberUids", "memberNames", "memberMoods",
+        "memberMoodNotes", "memberPublicKeys", "lastHugFromUid", "lastHugFromName", "lastHugNonce",
+        "petName", "petType", "petHunger", "petHappiness", "petEnergy", "petXp", "petLevel",
+        "lastPetActionBy", "lastPetActionText", "widgetPhotoBase64", "widgetCaption",
+        "widgetUpdatedByUid", "widgetUpdatedByName", "widgetUpdatedNonce", "createdAt", "updatedAt"
+      ]
+    },
+    "SharedTask": {
+      "title": "SharedTask",
+      "description": "Shared daily couple task.",
+      "type": "object",
+      "properties": {
+        "memberUids": { "type": "array" },
+        "createdByUid": { "type": "string" },
+        "title": { "type": "string" },
+        "category": { "type": "string", "enum": ["HOGAR", "CITA", "COMPRAS", "AMOR", "SALUD"] },
+        "assignedToUid": { "type": "string" },
+        "dueDate": { "type": "string" },
+        "completed": { "type": "boolean" },
+        "completedByUid": { "type": "string" },
+        "points": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["memberUids", "createdByUid", "title", "category", "assignedToUid", "dueDate", "completed", "completedByUid", "points", "createdAt", "updatedAt"]
+    },
+    "CoupleEvent": {
+      "title": "CoupleEvent",
+      "description": "Shared calendar event and optional special date countdown.",
+      "type": "object",
+      "properties": {
+        "memberUids": { "type": "array" },
+        "createdByUid": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "eventDateMillis": { "type": "integer" },
+        "eventDateKey": { "type": "string" },
+        "category": { "type": "string", "enum": ["CITA", "ANIVERSARIO", "VIAJE", "PLAN", "ESPECIAL"] },
+        "countdownEnabled": { "type": "boolean" },
+        "repeatYearly": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["memberUids", "createdByUid", "title", "description", "eventDateMillis", "eventDateKey", "category", "countdownEnabled", "repeatYearly", "createdAt", "updatedAt"]
+    },
+    "MemoryItem": {
+      "title": "MemoryItem",
+      "description": "Shared digital album memory, optionally E2EE encrypted.",
+      "type": "object",
+      "properties": {
+        "memberUids": { "type": "array" },
+        "createdByUid": { "type": "string" },
+        "authorName": { "type": "string" },
+        "title": { "type": "string" },
+        "caption": { "type": "string" },
+        "memoryDate": { "type": "string" },
+        "photoBase64": { "type": "string" },
+        "encrypted": { "type": "boolean" },
+        "ivB64": { "type": "string" },
+        "keyMode": { "type": "string", "enum": ["NONE", "SOLO", "DUO"] },
+        "moodTag": { "type": "string" },
+        "reactions": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["memberUids", "createdByUid", "authorName", "title", "caption", "memoryDate", "photoBase64", "encrypted", "ivB64", "keyMode", "moodTag", "reactions", "createdAt", "updatedAt"]
+    },
+    "EncryptedChatMessage": {
+      "title": "EncryptedChatMessage",
+      "description": "End-to-end encrypted private chat message (AES-256-GCM ciphertext only).",
+      "type": "object",
+      "properties": {
+        "memberUids": { "type": "array" },
+        "senderUid": { "type": "string" },
+        "senderName": { "type": "string" },
+        "messageType": { "type": "string", "enum": ["TEXT", "PHOTO", "PING"] },
+        "ciphertextB64": { "type": "string" },
+        "ivB64": { "type": "string" },
+        "keyMode": { "type": "string", "enum": ["SOLO", "DUO"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["memberUids", "senderUid", "senderName", "messageType", "ciphertextB64", "ivB64", "keyMode", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile and active couple room pointer."
+    },
+    "/inviteCodes/{code}": {
+      "schema": { "$ref": "#/entities/InviteCode" },
+      "description": "6-character invite code lookup pointing to a couple room."
+    },
+    "/couples/{coupleId}": {
+      "schema": { "$ref": "#/entities/CoupleRoom" },
+      "description": "Shared 2-person couple state, moods, E2EE public keys, pet, and photo widget."
+    },
+    "/couples/{coupleId}/tasks/{taskId}": {
+      "schema": { "$ref": "#/entities/SharedTask" },
+      "description": "Shared daily couple tasks."
+    },
+    "/couples/{coupleId}/events/{eventId}": {
+      "schema": { "$ref": "#/entities/CoupleEvent" },
+      "description": "Shared calendar events and special date countdowns."
+    },
+    "/couples/{coupleId}/memories/{memoryId}": {
+      "schema": { "$ref": "#/entities/MemoryItem" },
+      "description": "Interactive digital album memories."
+    },
+    "/couples/{coupleId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/EncryptedChatMessage" },
+      "description": "End-to-end encrypted private chat messages."
+    }
+  }
+}
