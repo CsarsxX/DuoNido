@@ -25,10 +25,12 @@ jobs:
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
+          accept-android-sdk-licenses: true
 
-      - name: Install Android SDK components
+      - name: Install required Android SDK components
         run: |
-          yes | sdkmanager --licenses
           sdkmanager "platforms;android-36-ext1" "build-tools;36.0.0"
 
       - name: Create debug signing key
